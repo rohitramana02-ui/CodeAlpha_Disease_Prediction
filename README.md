@@ -50,23 +50,25 @@ python disease_prediction.py --dataset all
 
 ## Results & Leakage Audit
 
+## Results & Leakage Audit
+
 ### Model Benchmark (`metrics_summary.csv`)
-<!-- RESULTS_TABLE_START -->
-| Cohort | Source | Model | CV ROC-AUC (Mean ± Std) | Test Acc | Test Prec | Test Rec | Test F1 | Test ROC-AUC | Test PR-AUC | Brier |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `heart` | Heart Disease (UCI Cleveland, `n=303`) | LogisticRegression | `0.8963 ± 0.0141` | `0.8689` | `0.8125` | `0.9286` | `0.8667` | `0.9502` | `0.9227` | `0.0964` |
-| `heart` | Heart Disease (UCI Cleveland, `n=303`) | SVM_RBF | `0.8797 ± 0.0215` | `0.8361` | `0.7500` | `0.9643` | `0.8438` | `0.9448` | `0.9253` | `0.1048` |
-| `heart` | Heart Disease (UCI Cleveland, `n=303`) | RandomForest | `0.8770 ± 0.0339` | `0.9016` | `0.8438` | `0.9643` | `0.9000` | `0.9621` | `0.9433` | `0.0954` |
-| `heart` | Heart Disease (UCI Cleveland, `n=303`) | XGBoost | `0.8562 ± 0.0250` | `0.8852` | `0.8182` | `0.9643` | `0.8852` | `0.9481` | `0.9018` | `0.0892` |
-| `diabetes` | Diabetes (Public CSV, `n=768`) | LogisticRegression | `0.8444 ± 0.0161` | `0.7338` | `0.6032` | `0.7037` | `0.6496` | `0.8126` | `0.6727` | `0.1814` |
-| `diabetes` | Diabetes (Public CSV, `n=768`) | SVM_RBF | `0.8327 ± 0.0344` | `0.7727` | `0.7021` | `0.6111` | `0.6535` | `0.8154` | `0.6832` | `0.1664` |
-| `diabetes` | Diabetes (Public CSV, `n=768`) | RandomForest | `0.8202 ± 0.0274` | `0.7468` | `0.6744` | `0.5370` | `0.5979` | `0.8195` | `0.7058` | `0.1637` |
-| `diabetes` | Diabetes (Public CSV, `n=768`) | XGBoost | `0.8071 ± 0.0277` | `0.7532` | `0.6481` | `0.6481` | `0.6481` | `0.8315` | `0.6865` | `0.1671` |
-| `breast_cancer` | Breast Cancer (`sklearn`, `n=569`) | LogisticRegression | `0.9958 ± 0.0049` | `0.9561` | `0.9855` | `0.9444` | `0.9645` | `0.9954` | `0.9971` | `0.0260` |
-| `breast_cancer` | Breast Cancer (`sklearn`, `n=569`) | SVM_RBF | `0.9964 ± 0.0033` | `0.9649` | `0.9857` | `0.9583` | `0.9718` | `0.9944` | `0.9965` | `0.0264` |
-| `breast_cancer` | Breast Cancer (`sklearn`, `n=569`) | RandomForest | `0.9918 ± 0.0050` | `0.9561` | `0.9589` | `0.9722` | `0.9655` | `0.9922` | `0.9954` | `0.0332` |
-| `breast_cancer` | Breast Cancer (`sklearn`, `n=569`) | XGBoost | `0.9937 ± 0.0049` | `0.9561` | `0.9467` | `0.9861` | `0.9660` | `0.9954` | `0.9973` | `0.0279` |
-<!-- RESULTS_TABLE_END -->
+Cohorts: **Heart Disease** (UCI Cleveland, `n=303`), **Diabetes** (Public CSV, `n=768`), **Breast Cancer** (`sklearn`, `n=569`).
+
+| Cohort | Model | CV AUC | Test Acc | Prec | Rec | F1 | ROC-AUC | PR-AUC | Brier |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `heart` | LogisticRegression | 0.896±0.014 | 0.869 | 0.813 | 0.929 | 0.867 | 0.950 | 0.923 | 0.096 |
+| `heart` | SVM_RBF | 0.880±0.022 | 0.836 | 0.750 | 0.964 | 0.844 | 0.945 | 0.925 | 0.105 |
+| `heart` | RandomForest | 0.877±0.034 | 0.902 | 0.844 | 0.964 | 0.900 | 0.962 | 0.943 | 0.095 |
+| `heart` | XGBoost | 0.856±0.025 | 0.885 | 0.818 | 0.964 | 0.885 | 0.948 | 0.902 | 0.089 |
+| `diabetes` | LogisticRegression | 0.844±0.016 | 0.734 | 0.603 | 0.704 | 0.650 | 0.813 | 0.673 | 0.181 |
+| `diabetes` | SVM_RBF | 0.833±0.034 | 0.773 | 0.702 | 0.611 | 0.654 | 0.815 | 0.683 | 0.166 |
+| `diabetes` | RandomForest | 0.820±0.027 | 0.747 | 0.674 | 0.537 | 0.598 | 0.820 | 0.706 | 0.164 |
+| `diabetes` | XGBoost | 0.807±0.028 | 0.753 | 0.648 | 0.648 | 0.648 | 0.832 | 0.687 | 0.167 |
+| `breast_cancer` | LogisticRegression | 0.996±0.005 | 0.956 | 0.986 | 0.944 | 0.965 | 0.995 | 0.997 | 0.026 |
+| `breast_cancer` | SVM_RBF | 0.996±0.003 | 0.965 | 0.986 | 0.958 | 0.972 | 0.994 | 0.997 | 0.026 |
+| `breast_cancer` | RandomForest | 0.992±0.005 | 0.956 | 0.959 | 0.972 | 0.966 | 0.992 | 0.995 | 0.033 |
+| `breast_cancer` | XGBoost | 0.994±0.005 | 0.956 | 0.947 | 0.986 | 0.966 | 0.995 | 0.997 | 0.028 |
 
 ### Leakage Sanity Check (`sanity_check.csv`)
 Permuted-label 5-fold CV ROC-AUC stays near chance (~0.48–0.59), confirming no target leakage.
@@ -90,6 +92,11 @@ Permuted-label 5-fold CV ROC-AUC stays near chance (~0.48–0.59), confirming no
 - **Heart (`LogisticRegression`):** Moving from `0.5` to `0.3` lowers False Negatives from `2` to `0` (False Positives move from `6` to `13`).
 - **Diabetes (`XGBoost`):** Moving from `0.5` to `0.3` lowers False Negatives from `19` to `13` (False Positives move from `19` to `24`).
 - **Breast Cancer (`RandomForest`):** Moving from `0.5` to `0.3` lowers False Negatives from `2` to `1` (False Positives move from `3` to `5`).
+
+### Key Takeaways
+- **Heart Disease:** `RandomForest` achieves the highest holdout ROC-AUC (`0.962`) and F1 (`0.900`), while `XGBoost` has the sharpest calibration (`0.089` Brier).
+- **Diabetes:** Higher Brier scores (`0.164–0.181`) and moderate recall reflect real metabolic overlap; lowering the cutoff from `0.5` to `0.3` cuts `XGBoost` false negatives from `19` to `13`.
+- **Breast Cancer:** Near-ceiling separability across all four models (`0.992–0.995` ROC-AUC, `0.026–0.033` Brier).
 
 ## Visualizations
 ![Model Comparison](model_comparison.png)
